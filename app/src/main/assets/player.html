@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body{margin:0;background:#000;width:100%;height:100%}#player{width:100%;height:100%}</style></head><body><div id="player"></div><script>
+let player;let ready=false;let pending=null;
+function onYouTubeIframeAPIReady(){player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{playsinline:1,origin:location.origin},events:{onReady:()=>{ready=true;if(pending)load(pending);Android.ready()},onStateChange:e=>Android.state(e.data),onError:e=>Android.error(e.data)}})}
+function load(id){pending=id;if(ready)player.cueVideoById(id)}
+function pause(){if(ready)player.pauseVideo()}
+function play(){if(ready)player.playVideo()}
+function seek(s){if(ready)player.seekTo(s,true)}
+setInterval(()=>{if(ready)Android.progress(player.getCurrentTime()||0,player.getDuration()||0)},500);
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
